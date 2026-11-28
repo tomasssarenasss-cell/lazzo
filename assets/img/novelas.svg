@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+<ellipse cx="300" cy="352" rx="200" ry="14" fill="#000" opacity=".12"/>
+<!-- libro 1 (abajo) -->
+<rect x="120" y="290" width="360" height="56" rx="6" fill="#2f4a6b"/>
+<rect x="132" y="296" width="336" height="44" fill="#f4efe4"/>
+<rect x="120" y="290" width="84" height="56" rx="6" fill="#2f4a6b"/>
+<rect x="150" y="309" width="34" height="6" rx="3" fill="#e8c35a"/><rect x="150" y="321" width="22" height="5" rx="2.5" fill="#e8c35a" opacity=".7"/>
+<g stroke="#d9d1bf" stroke-width="2"><line x1="210" y1="305" x2="466" y2="305"/><line x1="210" y1="318" x2="466" y2="318"/><line x1="210" y1="331" x2="466" y2="331"/></g>
+<!-- libro 2 -->
+<rect x="150" y="238" width="310" height="52" rx="6" fill="#b5462f"/>
+<rect x="150" y="238" width="310" height="10" rx="5" fill="#c9583f"/>
+<rect x="190" y="258" width="90" height="7" rx="3.5" fill="#f6efe1"/><rect x="190" y="270" width="54" height="5" rx="2.5" fill="#f6efe1" opacity=".7"/>
+<rect x="420" y="238" width="10" height="52" fill="#8f321f"/>
+<!-- libro 3 -->
+<rect x="104" y="190" width="330" height="48" rx="6" fill="#e3b448"/>
+<rect x="116" y="196" width="306" height="36" fill="#f4efe4"/>
+<rect x="104" y="190" width="70" height="48" rx="6" fill="#e3b448"/>
+<rect x="124" y="207" width="36" height="6" rx="3" fill="#7a5a12"/>
+<g stroke="#d9d1bf" stroke-width="2"><line x1="182" y1="204" x2="414" y2="204"/><line x1="182" y1="214" x2="414" y2="214"/><line x1="182" y1="224" x2="414" y2="224"/></g>
+<!-- libro 4 (arriba) -->
+<rect x="170" y="148" width="270" height="42" rx="6" fill="#3d7a5c"/>
+<rect x="170" y="148" width="270" height="9" rx="4.5" fill="#4b9070"/>
+<rect x="206" y="165" width="110" height="6" rx="3" fill="#f6efe1"/><rect x="206" y="176" width="70" height="5" rx="2.5" fill="#f6efe1" opacity=".7"/>
+<circle cx="400" cy="170" r="9" fill="none" stroke="#f6efe1" stroke-width="3"/>
+</svg>

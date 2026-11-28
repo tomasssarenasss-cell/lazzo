@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Lazzo · Trueque y ayuda entre vecinos</title>
+<meta name="description" content="Lazzo: trueque, regalos y ayuda comunitaria entre vecinos de Valparaíso. Prototipo navegable.">
+<meta name="theme-color" content="#2d2b28">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lazzo">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="assets/icons/app-icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/app-icon-192.png">
+<link rel="stylesheet" href="assets/vendor/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="phone">
+  <main id="app" aria-live="polite"></main>
+  <nav id="tabbar" hidden></nav>
+  <div id="sheet-root"></div>
+  <div id="toast" role="status"></div>
+</div>
+<script src="assets/vendor/leaflet.js"></script>
+<script src="assets/icons.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
