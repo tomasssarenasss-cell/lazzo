@@ -4,7 +4,7 @@ window.LAZZO_DATA = {
     { id: 'hogar',   name: 'Hogar' },
     { id: 'libros',  name: 'Libros' },
     { id: 'plantas', name: 'Plantas' },
-    { id: 'movilidad', name: 'Movilidad' },
+    { id: 'taller',  name: 'Taller' },
     { id: 'ropa',    name: 'Ropa' },
     { id: 'juegos',  name: 'Juegos' }
   ],
@@ -38,7 +38,7 @@ window.LAZZO_DATA = {
 
   // Objetos (x, y = punto en el mapa decorativo del inicio; lat, lng = ubicación aproximada en el mapa real)
   ITEMS: [
-    { id: 'mueble', lat: -33.0437, lng: -71.6276,    title: 'Mueble TV fierro',    cat: 'hogar',   mode: 'trueque', img: 'assets/img/mueble.webp',    busca: ['hogar', 'movilidad'], buscaTxt: 'Algo para el hogar o una bici', estado: 'Buen estado', owner: 'josefina', x: 300, y: 140,
+    { id: 'mueble', lat: -33.0437, lng: -71.6276,    title: 'Mueble TV fierro',    cat: 'hogar',   mode: 'trueque', img: 'assets/img/mueble.webp',    busca: ['hogar', 'taller'], buscaTxt: 'Algo para el hogar o herramientas', estado: 'Buen estado', owner: 'josefina', x: 300, y: 140,
       desc: 'Mueble de TV hecho a mano con fierro y cubierta de madera. Mide 1,40 m. Lo cambio por algo para la casa o herramientas.' },
     { id: 'hervidor', lat: -33.0531, lng: -71.6113,  title: 'Hervidor eléctrico',  cat: 'hogar',   mode: 'trueque', img: 'assets/img/hervidor.webp',  busca: ['hogar'], buscaTxt: 'Cosas de cocina', estado: 'Como nuevo', owner: 'rosa', x: 1050, y: 260,
       desc: 'Hervidor de 1,7 L, funciona perfecto. Me regalaron otro igual. Busco cosas de cocina.' },
@@ -78,17 +78,20 @@ window.LAZZO_DATA = {
 
   // Comedores populares y ferias
   PLACES: [
-    { id: 'feria-argentina', lat: -33.0478, lng: -71.6078, type: 'feria', title: 'Feria de Av. Argentina', img: 'assets/img/feria.jpg', x: 430, y: 200,
+    { id: 'feria-argentina', lat: -33.0464, lng: -71.5993, type: 'feria', title: 'Feria de Av. Argentina', img: 'assets/img/feria.jpg', x: 430, y: 200,
       days: 'mié · sáb · dom', hours: '07:00 – 15:00', where: 'Av. Argentina, entre Chacabuco y Pedro Montt',
       desc: 'Ropa, fruta, verdura y cachureos.', maps: 'Feria Avenida Argentina Valparaíso' },
-    { id: 'feria-placeres', lat: -33.0375, lng: -71.5871, type: 'feria', title: 'Feria de Placeres', img: 'assets/img/feria.jpg', x: 360, y: 1130,
+    { id: 'feria-placeres', lat: -33.0395, lng: -71.5935, type: 'feria', title: 'Feria de Placeres', img: 'assets/img/feria.jpg', x: 360, y: 1130,
       days: 'jue · dom', hours: '08:00 – 14:00', where: 'Cerro Placeres', desc: 'Verduras, ropa usada y herramientas.', maps: 'Feria Placeres Valparaíso' },
     { id: 'comedor-monjas', lat: -33.0517, lng: -71.6104, type: 'comedor', title: 'Olla común Cerro Monjas', img: 'assets/img/comedor.jpg', x: 760, y: 1020,
       org: 'Junta de vecinos del cerro', days: 'Lunes a viernes', hours: '13:00 – 16:00', where: 'Sede vecinal, Cerro Monjas',
       needs: ['Aceite', 'Verduras', 'Arroz', 'Manos para servir el viernes'], maps: 'Cerro Monjas Valparaíso', open: true },
     { id: 'comedor-baron', lat: -33.0399, lng: -71.6009, type: 'comedor', title: 'Comedor solidario Barón', img: 'assets/img/comedor.jpg', x: 1290, y: 160,
       org: 'Agrupación vecinal Barón', days: 'Martes y jueves', hours: '12:30 – 15:00', where: 'Sede social, Cerro Barón',
-      needs: ['Legumbres', 'Pan', 'Gas'], maps: 'Cerro Barón Valparaíso', open: false }
+      needs: ['Legumbres', 'Pan', 'Gas'], maps: 'Cerro Barón Valparaíso', open: false },
+    { id: 'comedor-colon', lat: -33.0489, lng: -71.6057, type: 'comedor', title: 'Comedor popular Av. Colón', img: 'assets/img/comedor.jpg', x: 0, y: 0,
+      days: 'Domingos', hours: 'Horario por confirmar', where: 'Av. Colón, Valparaíso',
+      desc: 'Atiende solo los domingos.', needs: ['Aceite', 'Arroz', 'Verduras'], maps: 'Av. Colón Valparaíso', open: false }
   ],
 
   // Conversaciones de ejemplo (las de la pantalla Mensajes)

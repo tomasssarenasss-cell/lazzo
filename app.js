@@ -12,12 +12,11 @@ const $toast = document.getElementById('toast');
 /* ---------- utilidades ---------- */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ico = (n, cls = 'ico') => `<svg class="${cls}" viewBox="0 -960 960 960" aria-hidden="true"><path d="${I[n]}"/></svg>`;
-const catId = id => id === 'taller' ? 'movilidad' : id; // publicaciones antiguas guardadas como "taller"
-const catIco = id => { const c = I['cat_' + catId(id)]; return c ? `<svg viewBox="${c.vb}" fill="currentColor" aria-hidden="true">${c.p}</svg>` : ''; };
+const catIco = id => { const c = I['cat_' + id]; return c ? `<svg viewBox="${c.vb}" fill="currentColor" aria-hidden="true">${c.p}</svg>` : ''; };
 const tileIco = k => { const t = window.TILE_ICONS[k]; return `<svg class="tile-art" viewBox="${t.vb}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path fill="#f6f6f3" d="${t.d}"/></svg>`; };
 const PIN_VB = { feria: '101.3 7.5 80 80', comedor: '111.2 7.5 80 80' };
 const pinArt = k => `<svg class="pin-art" viewBox="${PIN_VB[k]}" fill="currentColor" aria-hidden="true">${window.PIN_ART[k]}</svg>`;
-const catName = id => (D.CATS.find(c => c.id === catId(id)) || {}).name || id;
+const catName = id => (D.CATS.find(c => c.id === id) || {}).name || id;
 const uid = p => p + '-' + Math.random().toString(36).slice(2, 9);
 const nowTime = () => new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hour12: false });
 let replacing = false;
@@ -97,7 +96,24 @@ function setTabs(active) {
   const unread = d && d.convos.some(c => c.unread);
   const tabs = [['inicio', '#/inicio', 'Inicio'], ['mapa', '#/mapa', 'Mapa'], ['publicar', '#/publicar', 'Publicar'], ['mensajes', '#/mensajes', 'Mensajes'], ['perfil', '#/perfil', 'Perfil']];
   const T = window.TAB_ICONS;
-  $tab.innerHTML = tabs.map(([k, h, l]) => `<button class="${k === active ? 'on' : ''}" data-go="${h}" aria-label="${l}"><svg class="tab-ico" viewBox="${T[k].vb}" fill="currentColor" aria-hidden="true">${T[k].p}</svg>${k === 'mensajes' && unread ? '<span class="badge"></span>' : ''}</button>`).join('');
+  // La barra se construye una sola vez: después solo se mueve la burbuja verde,
+  // así no parpadea ni se redibuja en cada cambio de pantalla.
+  if (!$tab.querySelector('.tab-pill')) {
+    $tab.innerHTML = '<span class="tab-pill" aria-hidden="true"></span>' + tabs.map(([k, h, l]) => `<button data-tab="${k}" data-go="${h}" aria-label="${l}"><svg class="tab-ico" viewBox="${T[k].vb}" fill="currentColor" aria-hidden="true">${T[k].p}</svg><span class="badge" hidden></span></button>`).join('');
+  }
+  const pill = $tab.querySelector('.tab-pill');
+  let target = null;
+  $tab.querySelectorAll('button[data-tab]').forEach(b => {
+    const on = b.dataset.tab === active;
+    b.classList.toggle('on', on);
+    if (on) target = b;
+    const badge = b.querySelector('.badge');
+    badge.hidden = !(b.dataset.tab === 'mensajes' && unread);
+  });
+  if (target) {
+    pill.style.opacity = '1';
+    pill.style.transform = `translate(${target.offsetLeft}px, ${target.offsetTop}px)`;
+  } else pill.style.opacity = '0';
 }
 
 function sheet(html, onMount) {
@@ -234,7 +250,7 @@ listScreen.filter = {};
 R.cat = id => {
   setTabs('inicio');
   const items = allItems();
-  listScreen({ title: catName(id), titleIco: catIco(id), items: items.filter(i => catId(i.cat) === id), others: items.filter(i => catId(i.cat) !== id), back: '#/inicio', filterKey: id });
+  listScreen({ title: catName(id), titleIco: catIco(id), items: items.filter(i => i.cat === id), others: items.filter(i => i.cat !== id), back: '#/inicio', filterKey: id });
 };
 
 R.buscar = q => {
@@ -724,8 +740,16 @@ function route() {
   if (!fn) return go(me() ? '#/inicio' : '#/bienvenida', true);
   if (lastHash.split('?')[0] !== location.hash.split('?')[0]) $app.scrollTop = 0;
   lastHash = location.hash;
-  if (map && name !== 'mapa') { map.remove(); map = null; }
-  fn(arg);
+  const render = () => {
+    if (map && name !== 'mapa') { map.remove(); map = null; }
+    fn(arg);
+  };
+  // Fundido suave entre pantallas (View Transitions). Si el navegador no lo soporta, se renderiza directo.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (document.startViewTransition && !reduce) {
+    document.documentElement.classList.add('vt');
+    document.startViewTransition(render);
+  } else render();
 }
 window.addEventListener('hashchange', route);
 

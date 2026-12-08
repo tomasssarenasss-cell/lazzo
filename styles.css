@@ -43,6 +43,10 @@ img { display: block; max-width: 100%; }
 }
 #app { position: absolute; inset: 0; overflow: hidden; }
 .screen { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; padding: calc(var(--safe-t) + 18px) 18px calc(110px + var(--safe-b)); animation: fadein .22s ease; }
+/* Con View Transitions el cambio de pantalla es un fundido del sistema; la animación propia se apaga para no duplicarlo */
+html.vt .screen { animation: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; animation-timing-function: cubic-bezier(.3,.7,.4,1); }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root), .screen, .tab-pill, #tabbar button { animation: none !important; transition: none !important; } }
 .screen.dark { background: var(--dark); color: var(--white); }
 .screen.no-pad { padding: 0; }
 .screen.with-cta { padding-bottom: calc(100px + var(--safe-b)); }
@@ -55,10 +59,13 @@ img { display: block; max-width: 100%; }
   box-shadow: 0 8px 24px rgba(0,0,0,.18);
 }
 #tabbar[hidden] { display: none; }
-#tabbar button { position: relative; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: var(--bg); transition: background .2s, color .2s; }
+#tabbar button { position: relative; z-index: 1; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: var(--bg); transition: color .35s ease; }
 #tabbar .tab-ico { width: 31px; height: 31px; }
-#tabbar button.on { background: var(--green); color: var(--dark); }
+#tabbar button.on { color: var(--dark); }
+/* Burbuja verde que se desliza entre pestañas */
+#tabbar .tab-pill { position: absolute; left: 0; top: 0; width: 46px; height: 46px; border-radius: 50%; background: var(--green); transition: transform .42s cubic-bezier(.3,.9,.3,1), opacity .25s ease; pointer-events: none; }
 #tabbar .badge { position: absolute; top: 6px; right: 4px; width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+#tabbar .badge[hidden] { display: none; }
 #tabbar button.on .badge { display: none; }
 
 /* Tipografía */
@@ -153,7 +160,10 @@ h2 { font-weight: 400; font-size: 26px; margin: 22px 0 12px; text-transform: upp
 /* Splash y bienvenida */
 .screen.splash { background: #3a3a3a; color: var(--green); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 18dvh 0 14dvh; overflow: hidden; }
 .splash::before, .welcome::before { content: ''; position: absolute; inset: 0; background: url(assets/img/splash.jpg) center/cover; filter: grayscale(1) brightness(.62) contrast(1.05); }
+/* Capa gris al 40% sobre la foto, bajo el logo y los botones */
+.splash::after { content: ''; position: absolute; inset: 0; background: rgba(128,128,128,.4); z-index: 0; pointer-events: none; }
 .splash > *, .welcome > * { position: relative; }
+.splash > * { z-index: 1; }
 .splash .iso { width: 62%; animation: pop .7s cubic-bezier(.3,1.6,.5,1); }
 .splash .word { width: 50%; }
 @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
