@@ -38,11 +38,11 @@ window.LAZZO_DATA = {
 
   // Objetos (x, y = punto en el mapa decorativo del inicio; lat, lng = ubicación aproximada en el mapa real)
   ITEMS: [
-    { id: 'mueble', lat: -33.0437, lng: -71.6276,    title: 'Mueble TV fierro',    cat: 'hogar',   mode: 'trueque', img: 'assets/img/mueble.webp',    busca: ['hogar', 'taller'], buscaTxt: 'Algo para el hogar o herramientas', estado: 'Buen estado', owner: 'josefina', x: 300, y: 140,
+    { id: 'mueble', lat: -33.0392, lng: -71.6284,    title: 'Mueble TV fierro',    cat: 'hogar',   mode: 'trueque', img: 'assets/img/mueble.webp',    busca: ['hogar', 'taller'], buscaTxt: 'Algo para el hogar o herramientas', estado: 'Buen estado', owner: 'josefina', x: 300, y: 140,
       desc: 'Mueble de TV hecho a mano con fierro y cubierta de madera. Mide 1,40 m. Lo cambio por algo para la casa o herramientas.' },
     { id: 'hervidor', lat: -33.0531, lng: -71.6113,  title: 'Hervidor eléctrico',  cat: 'hogar',   mode: 'trueque', img: 'assets/img/hervidor.webp',  busca: ['hogar'], buscaTxt: 'Cosas de cocina', estado: 'Como nuevo', owner: 'rosa', x: 1050, y: 260,
       desc: 'Hervidor de 1,7 L, funciona perfecto. Me regalaron otro igual. Busco cosas de cocina.' },
-    { id: 'polera', lat: -33.0421, lng: -71.6257,    title: 'Polera Stone Island', cat: 'ropa',    mode: 'trueque', img: 'assets/img/polera.webp',    busca: ['hogar', 'ropa'], buscaTxt: 'Ropa adidas o nike, o un perchero', estado: 'Buen estado', owner: 'ignacio', x: 880, y: 760,
+    { id: 'polera', lat: -33.0458, lng: -71.6012,    title: 'Polera Stone Island', cat: 'ropa',    mode: 'trueque', img: 'assets/img/polera.webp',    busca: ['hogar', 'ropa'], buscaTxt: 'Ropa adidas o nike, o un perchero', estado: 'Buen estado', owner: 'ignacio', x: 880, y: 760,
       desc: 'Polera Stone Island con New Balance como nueva, talla L, sin detalles. Busco ropa adidas o nike a cambio o perchero de ropa.' },
     { id: 'esquejes', lat: -33.0519, lng: -71.6136,  title: 'Regalo esquejes',     cat: 'plantas', mode: 'regalo',  img: 'assets/img/esquejes.webp',  busca: [], buscaTxt: '', estado: 'Como nuevo', owner: 'carmen', x: 1250, y: 1050,
       desc: 'Esquejes de poto y suculentas, listos para enraizar. Pasa a buscarlos cuando quieras.' },
@@ -52,7 +52,7 @@ window.LAZZO_DATA = {
       desc: 'Monstera de un año en macetero de greda. Creció demasiado para mi depto. Busco plantas más chicas o maceteros.' },
     { id: 'novelas', title: 'Pack 4 novelas', cat: 'libros', mode: 'trueque', img: 'assets/img/novelas.svg', busca: ['libros', 'plantas'], buscaTxt: 'Otros libros o una planta', estado: 'Buen estado', owner: 'rosa', x: 980, y: 300, lat: -33.0528, lng: -71.6098,
       desc: 'Cuatro novelas latinoamericanas que ya leí dos veces. Las cambio por otros libros o una planta para el living.' },
-    { id: 'cocina', title: 'Libro de cocina chilena', cat: 'libros', mode: 'trueque', img: 'assets/img/cocina.webp', busca: ['hogar', 'libros'], buscaTxt: 'Cosas de cocina u otro libro', estado: 'Con detalles', owner: 'valentina', x: 1200, y: 220, lat: -33.0396, lng: -71.5992,
+    { id: 'cocina', title: 'Libro de cocina chilena', cat: 'libros', mode: 'trueque', img: 'assets/img/cocina.webp', busca: ['hogar', 'libros'], buscaTxt: 'Cosas de cocina u otro libro', estado: 'Con detalles', owner: 'valentina', x: 1200, y: 220, lat: -33.0440, lng: -71.6185,
       desc: 'Gran libro de la cocina chilena. Tiene la tapa gastada de tanto usarlo, pero está completo.' },
     { id: 'cuentos', title: 'Cuentos infantiles', cat: 'libros', mode: 'regalo', img: 'assets/img/cuentos.webp', busca: [], buscaTxt: '', estado: 'Con detalles', owner: 'josefina', x: 340, y: 260, lat: -33.0441, lng: -71.6291,
       desc: 'Dos libros de cuentos para niños desde 9 años, de la colección escolar. Mis hijos ya crecieron, los regalo a quien le sirvan.' },
@@ -78,18 +78,15 @@ window.LAZZO_DATA = {
 
   // Comedores populares y ferias
   PLACES: [
-    { id: 'feria-argentina', lat: -33.0464, lng: -71.5993, type: 'feria', title: 'Feria de Av. Argentina', img: 'assets/img/feria.jpg', x: 430, y: 200,
+    { id: 'feria-argentina', lat: -33.0491, lng: -71.6070, type: 'feria', title: 'Feria de Av. Argentina', img: 'assets/img/feria.jpg', x: 430, y: 200,
       days: 'mié · sáb · dom', hours: '07:00 – 15:00', where: 'Av. Argentina, entre Chacabuco y Pedro Montt',
       desc: 'Ropa, fruta, verdura y cachureos.', maps: 'Feria Avenida Argentina Valparaíso' },
     { id: 'feria-placeres', lat: -33.0395, lng: -71.5935, type: 'feria', title: 'Feria de Placeres', img: 'assets/img/feria.jpg', x: 360, y: 1130,
       days: 'jue · dom', hours: '08:00 – 14:00', where: 'Cerro Placeres', desc: 'Verduras, ropa usada y herramientas.', maps: 'Feria Placeres Valparaíso' },
-    { id: 'comedor-monjas', lat: -33.0517, lng: -71.6104, type: 'comedor', title: 'Olla común Cerro Monjas', img: 'assets/img/comedor.jpg', x: 760, y: 1020,
-      org: 'Junta de vecinos del cerro', days: 'Lunes a viernes', hours: '13:00 – 16:00', where: 'Sede vecinal, Cerro Monjas',
-      needs: ['Aceite', 'Verduras', 'Arroz', 'Manos para servir el viernes'], maps: 'Cerro Monjas Valparaíso', open: true },
     { id: 'comedor-baron', lat: -33.0399, lng: -71.6009, type: 'comedor', title: 'Comedor solidario Barón', img: 'assets/img/comedor.jpg', x: 1290, y: 160,
       org: 'Agrupación vecinal Barón', days: 'Martes y jueves', hours: '12:30 – 15:00', where: 'Sede social, Cerro Barón',
       needs: ['Legumbres', 'Pan', 'Gas'], maps: 'Cerro Barón Valparaíso', open: false },
-    { id: 'comedor-colon', lat: -33.0489, lng: -71.6057, type: 'comedor', title: 'Comedor popular Av. Colón', img: 'assets/img/comedor.jpg', x: 0, y: 0,
+    { id: 'comedor-colon', lat: -33.0507, lng: -71.6088, type: 'comedor', title: 'Comedor popular Av. Colón', img: 'assets/img/comedor.jpg', x: 0, y: 0,
       days: 'Domingos', hours: 'Horario por confirmar', where: 'Av. Colón, Valparaíso',
       desc: 'Atiende solo los domingos.', needs: ['Aceite', 'Arroz', 'Verduras'], maps: 'Av. Colón Valparaíso', open: false }
   ],
