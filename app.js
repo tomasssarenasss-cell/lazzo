@@ -12,11 +12,12 @@ const $toast = document.getElementById('toast');
 /* ---------- utilidades ---------- */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ico = (n, cls = 'ico') => `<svg class="${cls}" viewBox="0 -960 960 960" aria-hidden="true"><path d="${I[n]}"/></svg>`;
-const catIco = id => { const c = I['cat_' + id]; return c ? `<svg viewBox="${c.vb}" fill="currentColor" aria-hidden="true">${c.p}</svg>` : ''; };
+const catId = id => id === 'taller' ? 'movilidad' : id; // publicaciones antiguas guardadas como "taller"
+const catIco = id => { const c = I['cat_' + catId(id)]; return c ? `<svg viewBox="${c.vb}" fill="currentColor" aria-hidden="true">${c.p}</svg>` : ''; };
 const tileIco = k => { const t = window.TILE_ICONS[k]; return `<svg class="tile-art" viewBox="${t.vb}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path fill="#f6f6f3" d="${t.d}"/></svg>`; };
 const PIN_VB = { feria: '101.3 7.5 80 80', comedor: '111.2 7.5 80 80' };
 const pinArt = k => `<svg class="pin-art" viewBox="${PIN_VB[k]}" fill="currentColor" aria-hidden="true">${window.PIN_ART[k]}</svg>`;
-const catName = id => (D.CATS.find(c => c.id === id) || {}).name || id;
+const catName = id => (D.CATS.find(c => c.id === catId(id)) || {}).name || id;
 const uid = p => p + '-' + Math.random().toString(36).slice(2, 9);
 const nowTime = () => new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hour12: false });
 let replacing = false;
@@ -250,7 +251,7 @@ listScreen.filter = {};
 R.cat = id => {
   setTabs('inicio');
   const items = allItems();
-  listScreen({ title: catName(id), titleIco: catIco(id), items: items.filter(i => i.cat === id), others: items.filter(i => i.cat !== id), back: '#/inicio', filterKey: id });
+  listScreen({ title: catName(id), titleIco: catIco(id), items: items.filter(i => catId(i.cat) === id), others: items.filter(i => catId(i.cat) !== id), back: '#/inicio', filterKey: id });
 };
 
 R.buscar = q => {

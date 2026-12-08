@@ -4,7 +4,7 @@ window.LAZZO_DATA = {
     { id: 'hogar',   name: 'Hogar' },
     { id: 'libros',  name: 'Libros' },
     { id: 'plantas', name: 'Plantas' },
-    { id: 'taller',  name: 'Taller' },
+    { id: 'movilidad', name: 'Movilidad' },
     { id: 'ropa',    name: 'Ropa' },
     { id: 'juegos',  name: 'Juegos' }
   ],
@@ -38,7 +38,7 @@ window.LAZZO_DATA = {
 
   // Objetos (x, y = punto en el mapa decorativo del inicio; lat, lng = ubicación aproximada en el mapa real)
   ITEMS: [
-    { id: 'mueble', lat: -33.0392, lng: -71.6284,    title: 'Mueble TV fierro',    cat: 'hogar',   mode: 'trueque', img: 'assets/img/mueble.webp',    busca: ['hogar', 'taller'], buscaTxt: 'Algo para el hogar o herramientas', estado: 'Buen estado', owner: 'josefina', x: 300, y: 140,
+    { id: 'mueble', lat: -33.0392, lng: -71.6284,    title: 'Mueble TV fierro',    cat: 'hogar',   mode: 'trueque', img: 'assets/img/mueble.webp',    busca: ['hogar', 'movilidad'], buscaTxt: 'Algo para el hogar o una bici', estado: 'Buen estado', owner: 'josefina', x: 300, y: 140,
       desc: 'Mueble de TV hecho a mano con fierro y cubierta de madera. Mide 1,40 m. Lo cambio por algo para la casa o herramientas.' },
     { id: 'hervidor', lat: -33.0531, lng: -71.6113,  title: 'Hervidor eléctrico',  cat: 'hogar',   mode: 'trueque', img: 'assets/img/hervidor.webp',  busca: ['hogar'], buscaTxt: 'Cosas de cocina', estado: 'Como nuevo', owner: 'rosa', x: 1050, y: 260,
       desc: 'Hervidor de 1,7 L, funciona perfecto. Me regalaron otro igual. Busco cosas de cocina.' },
