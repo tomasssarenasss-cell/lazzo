@@ -743,6 +743,8 @@ function route() {
   const render = () => {
     if (map && name !== 'mapa') { map.remove(); map = null; }
     fn(arg);
+    // El botón inferior (.cta) se saca del área con scroll para que quede fijo al deslizar
+    $app.querySelectorAll('.screen .cta').forEach(c => $app.appendChild(c));
   };
   // Fundido suave entre pantallas (View Transitions). Si el navegador no lo soporta, se renderiza directo.
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
